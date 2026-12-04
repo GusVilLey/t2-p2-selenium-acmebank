@@ -62,6 +62,18 @@ class LoginAcmebankTest {
         capturar("01-login-exitoso");
     }
 
+    @Test
+    @DisplayName("Escenario 2: credenciales invalidas")
+    void credencialesInvalidas() throws Exception {
+        driver.findElement(By.id("username")).sendKeys("usuario");
+        driver.findElement(By.id("password")).sendKeys("clave");
+        driver.findElement(By.id("loginBtn")).click();
+
+        assertEquals("Credenciales inválidas",
+                driver.findElement(By.id("mensaje")).getText());
+        capturar("02-credenciales-invalidas");
+    }
+
     private void capturar(String nombre) throws Exception {
         File origen = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
         Files.copy(origen.toPath(), EVIDENCIAS.resolve(nombre + ".png"),
