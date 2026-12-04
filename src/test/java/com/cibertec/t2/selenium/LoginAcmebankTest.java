@@ -74,6 +74,16 @@ class LoginAcmebankTest {
         capturar("02-credenciales-invalidas");
     }
 
+    @Test
+    @DisplayName("Escenario 3: campos vacios")
+    void camposVacios() throws Exception {
+        driver.findElement(By.id("loginBtn")).click();
+
+        assertEquals("Todos los campos son obligatorios",
+                driver.findElement(By.id("mensaje")).getText());
+        capturar("03-campos-vacios");
+    }
+
     private void capturar(String nombre) throws Exception {
         File origen = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
         Files.copy(origen.toPath(), EVIDENCIAS.resolve(nombre + ".png"),
