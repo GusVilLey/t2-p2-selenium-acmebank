@@ -1,5 +1,6 @@
 package com.cibertec.t2.selenium;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -82,6 +83,13 @@ class LoginAcmebankTest {
         assertEquals("Todos los campos son obligatorios",
                 driver.findElement(By.id("mensaje")).getText());
         capturar("03-campos-vacios");
+    }
+
+    @AfterEach
+    void cerrar() {
+        if (driver != null) {
+            driver.quit();
+        }
     }
 
     private void capturar(String nombre) throws Exception {
